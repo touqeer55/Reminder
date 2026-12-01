@@ -12,7 +12,6 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -454,6 +453,10 @@ private fun TaskCard(
                     targetValue = if (task.done) primary else Color.Transparent,
                     label = "checkFill"
                 )
+                val checkAlpha by animateFloatAsState(
+                    targetValue = if (task.done) 1f else 0f,
+                    label = "checkAlpha"
+                )
                 Box(
                     modifier = Modifier
                         .size(26.dp)
@@ -463,14 +466,12 @@ private fun TaskCard(
                         .clickable(onClick = onToggle),
                     contentAlignment = Alignment.Center
                 ) {
-                    AnimatedVisibility(visible = task.done) {
-                        Icon(
-                            imageVector = Icons.Filled.Check,
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(16.dp)
-                        )
-                    }
+                    Icon(
+                        imageVector = Icons.Filled.Check,
+                        contentDescription = null,
+                        tint = Color.White.copy(alpha = checkAlpha),
+                        modifier = Modifier.size(16.dp)
+                    )
                 }
 
                 Column(
